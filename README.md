@@ -93,6 +93,7 @@ Every problem folder has the same structure:
 | 076 | [The new CTR feature got zero importance in the ad-ranking model, and the top ad slot was no better than random](problems/076-integer-division-ctr-feature-always-zero) |
 | 077 | [Fraud model's precision fell for two months while the drift dashboard stayed green every day](problems/077-day-over-day-drift-check-misses-slow-drift) |
 | 078 | [After the new mobile SDK shipped, half of the app's page views showed up as "unknown user" in every dashboard](problems/078-json-flattening-key-collision-overwrites-user-id) |
+| 079 | [Churn model ignores the "spend bucket" feature after one wholesale account signs up](problems/079-equal-width-bins-one-outlier-puts-everyone-in-one-bucket) |
 <!-- INDEX:END -->
 
 ## Run the tests
