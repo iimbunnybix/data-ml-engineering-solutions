@@ -94,6 +94,7 @@ Every problem folder has the same structure:
 | 077 | [Fraud model's precision fell for two months while the drift dashboard stayed green every day](problems/077-day-over-day-drift-check-misses-slow-drift) |
 | 078 | [After the new mobile SDK shipped, half of the app's page views showed up as "unknown user" in every dashboard](problems/078-json-flattening-key-collision-overwrites-user-id) |
 | 079 | [Churn model ignores the "spend bucket" feature after one wholesale account signs up](problems/079-equal-width-bins-one-outlier-puts-everyone-in-one-bucket) |
+| 080 | [Customers who added a phone number never got SMS alerts: the nightly diff never saw the change](problems/080-snapshot-diff-misses-changes-to-and-from-null) |
 <!-- INDEX:END -->
 
 ## Run the tests
