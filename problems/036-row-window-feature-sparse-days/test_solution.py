@@ -63,8 +63,20 @@ class ReproduceProblem(unittest.TestCase):
     def test_row_window_inflates_spend_of_occasional_users(self):
         rows = make_table()
         features = naive_rolling_spend(rows)
-        # Measured: 3.7x the true 7-day spend on average.
+        # Measured: 3.7x the true 7-day spend on average over all occasional rows.
         self.assertGreater(mean_overstatement(rows, features, "occasional-"), 3.0)
+
+    def test_readme_numbers_for_occasional_users_match_the_reproduction(self):
+        rows = make_table()
+        naive = by_key(naive_rolling_spend(rows))
+        expected = reference_features(rows)
+        occasional = [key for key in naive if key[0].startswith("occasional-")]
+        wrong = [key for key in occasional if naive[key] != expected[key]]
+        ratio_all = sum(naive[key] / expected[key] for key in occasional) / len(occasional)
+        ratio_wrong = sum(naive[key] / expected[key] for key in wrong) / len(wrong)
+        self.assertEqual((len(occasional), len(wrong)), (572, 456))
+        self.assertEqual(round(ratio_all, 1), 3.7)
+        self.assertEqual(round(ratio_wrong, 1), 4.3)
 
     def test_purchases_months_apart_are_summed_as_one_week(self):
         rows = [DailySpend("u", day(0), 5_000), DailySpend("u", day(60), 5_000)]

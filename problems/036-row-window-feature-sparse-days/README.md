@@ -20,8 +20,9 @@ For an occasional customer, the same 7 rows can reach back half a year.
 
 The reproduction (100 daily and 100 occasional customers over 180 days)
 shows daily customers are correct, but **456 of 572 feature rows (80%)** for
-occasional customers are wrong: on average they are **3.7x** the true 7-day
-spend, and the worst is **12.9x**.
+occasional customers are wrong: the wrong rows average **4.3x** the true
+7-day spend (**3.7x** averaged over all 572 occasional rows), and the worst
+is **12.9x**.
 
 ## Solution
 `solution.py` computes the feature over a **calendar window**: a row counts
