@@ -97,6 +97,7 @@ Every problem folder has the same structure:
 | 080 | [Customers who added a phone number never got SMS alerts: the nightly diff never saw the change](problems/080-snapshot-diff-misses-changes-to-and-from-null) |
 | 081 | [Dashboard said 38% of product viewers bought, but the checkout A/B test planned on it found nothing like that](problems/081-funnel-ignores-step-order-inflates-conversion) |
 | 082 | [November revenue report came in 9% short because every Cyber Monday order was missing](problems/082-inclusive-end-date-on-timestamps-drops-last-day) |
+| 083 | [The sampled analytics dashboard showed EU traffic at 0% and APAC at double its real share](problems/083-modulo-sampling-on-strided-ids-drops-regions) |
 <!-- INDEX:END -->
 
 ## Run the tests
