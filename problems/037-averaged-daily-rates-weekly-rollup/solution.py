@@ -23,6 +23,14 @@ class DailyFunnel:
     conversions: int
 
     def __post_init__(self) -> None:
+        # Counts must be real whole numbers. NaN (a typical broken-join value)
+        # compares False against everything, so it would pass the range checks
+        # below and turn every rollup containing it into NaN. bool is excluded
+        # because it is a subclass of int.
+        for field_name in ("visits", "conversions"):
+            value = getattr(self, field_name)
+            if type(value) is not int:
+                raise ValueError(f"{field_name} must be an int count, got {value!r}")
         # A rate is only meaningful when 0 <= conversions <= visits.
         if self.visits < 0 or self.conversions < 0:
             raise ValueError("counts must be non-negative")

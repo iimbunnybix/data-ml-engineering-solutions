@@ -35,7 +35,8 @@ gives the true **3.10%**. Without the new market, both methods give 3.10%.
 - **No visits means no rate.** `RatioParts.rate` returns `None` when visits is
   0, so an outage day does not become a fake 0% and an empty group is shown as
   "no data" instead of 0%.
-- **Validate inputs.** `DailyFunnel` rejects negative counts and more
+- **Validate inputs.** `DailyFunnel` rejects counts that are not whole numbers (NaN, floats,
+  booleans), negative counts and more
   conversions than visits, which usually means a broken join.
 
 ## Trade-offs

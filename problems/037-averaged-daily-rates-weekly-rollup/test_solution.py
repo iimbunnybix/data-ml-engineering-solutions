@@ -82,6 +82,23 @@ class InputValidation(unittest.TestCase):
         with self.assertRaises(ValueError):
             DailyFunnel("US", "d1", -1, 0)
 
+    def test_nan_visits_are_rejected(self):
+        # A broken join often yields NaN; NaN slips past every < and > check.
+        with self.assertRaises(ValueError):
+            DailyFunnel("US", "d2", float("nan"), 0)
+
+    def test_nan_conversions_are_rejected(self):
+        with self.assertRaises(ValueError):
+            DailyFunnel("US", "d2", 100, float("nan"))
+
+    def test_fractional_counts_are_rejected(self):
+        with self.assertRaises(ValueError):
+            DailyFunnel("US", "d1", 2.5, 1.5)
+
+    def test_boolean_counts_are_rejected(self):
+        with self.assertRaises(ValueError):
+            DailyFunnel("US", "d1", True, False)
+
     def test_unknown_level_is_rejected(self):
         with self.assertRaises(ValueError):
             rollup({}, "region")
