@@ -100,6 +100,7 @@ Every problem folder has the same structure:
 | 083 | [The sampled analytics dashboard showed EU traffic at 0% and APAC at double its real share](problems/083-modulo-sampling-on-strided-ids-drops-regions) |
 | 084 | [Offline evaluation reported AUC 0.98 for a fraud model that gave almost every transaction the same score](problems/084-tied-scores-sorted-by-label-inflate-auc) |
 | 085 | [Order count in the finance report was 3% below the orders table, and the "cancelled by stock-out" tile showed 0%](problems/085-flattening-item-lists-drops-orders-with-no-items) |
+| 086 | [The "top campaigns" dashboard was full of campaigns with a handful of clicks, and budget moved to ads that converted no better than average](problems/086-ranking-by-raw-conversion-rate-crowns-tiny-campaigns) |
 <!-- INDEX:END -->
 
 ## Run the tests
