@@ -30,6 +30,19 @@ class FeatureStats:
     std: float
 
 
+def stable_sigmoid(logit: float) -> float:
+    """Logistic function that never overflows.
+
+    ``1 / (1 + exp(-x))`` raises OverflowError once ``-x`` exceeds about 709,
+    so for negative logits we use the equivalent ``exp(x) / (1 + exp(x))``,
+    where ``exp(x)`` only underflows towards 0.
+    """
+    if logit >= 0:
+        return 1.0 / (1.0 + math.exp(-logit))
+    exp_logit = math.exp(logit)
+    return exp_logit / (1.0 + exp_logit)
+
+
 class LinearRiskModel:
     """A tiny logistic model with fixed weights over z-scored features."""
 
@@ -42,7 +55,7 @@ class LinearRiskModel:
         logit = self.bias
         for feature, weight in self.weights.items():
             logit += weight * scaled_row[feature]
-        return 1.0 / (1.0 + math.exp(-logit))
+        return stable_sigmoid(logit)
 
 
 # --- Original job: statistics recomputed from the scoring batch ---------------

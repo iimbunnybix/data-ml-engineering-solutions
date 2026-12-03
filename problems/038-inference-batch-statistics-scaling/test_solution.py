@@ -76,6 +76,15 @@ class FixFrozenTrainingStatistics(unittest.TestCase):
         with self.assertRaises(ValueError):
             score_batch(MODEL, partial, [CUSTOMER])
 
+    def test_extreme_feature_value_scores_near_zero_without_crashing(self):
+        # Income typed in dollars (40000) instead of thousands gives a logit near -825.
+        scores = score_batch(MODEL, self.scaler, [{"utilization": 0.5, "income_k": 40_000.0}])
+        self.assertEqual(len(scores), 1)
+        self.assertLess(scores[0], 1e-300)
+
+    def test_extreme_positive_logit_scores_near_one(self):
+        self.assertEqual(MODEL.score({"utilization": 1_000.0, "income_k": 0.0}), 1.0)
+
     def test_fit_on_empty_training_set_is_rejected(self):
         with self.assertRaises(ValueError):
             FrozenScaler.fit([], FEATURES)
