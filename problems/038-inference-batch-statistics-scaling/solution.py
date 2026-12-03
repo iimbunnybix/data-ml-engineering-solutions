@@ -97,11 +97,15 @@ class FrozenScaler:
         return cls(stats)
 
     def transform(self, row: Row) -> Row:
-        """Scale one row. Missing features are an error, not a silent 0."""
+        """Scale one row. Missing or non-finite features are an error, not a silent 0."""
         scaled = {}
         for feature, feature_stats in self.stats.items():
             if feature not in row:
                 raise KeyError(f"row is missing feature {feature!r}")
+            # A NULL cast to NaN would score as NaN, and "nan > threshold" is
+            # False, so the applicant would be silently approved.
+            if not math.isfinite(row[feature]):
+                raise ValueError(f"feature {feature!r} is not a finite number: {row[feature]!r}")
             scaled[feature] = (row[feature] - feature_stats.mean) / feature_stats.std
         return scaled
 

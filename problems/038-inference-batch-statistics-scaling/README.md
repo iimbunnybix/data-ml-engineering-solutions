@@ -38,7 +38,8 @@ statistics:
   averages **28.0%** against **12.8%** for the general batch.
 - **Safe edge cases.** A feature that was constant in training is scaled by 1
   instead of 0; a row missing a feature raises `KeyError` instead of being
-  scored with a silent default; a scaler without statistics for a model
+  scored with a silent default; a NaN or infinite value raises `ValueError`
+  instead of producing a NaN risk; a scaler without statistics for a model
   feature is rejected before scoring.
 
 ## Trade-offs

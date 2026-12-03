@@ -71,6 +71,14 @@ class FixFrozenTrainingStatistics(unittest.TestCase):
         with self.assertRaises(KeyError):
             score_batch(MODEL, self.scaler, [{"utilization": 0.5}])
 
+    def test_nan_feature_value_is_rejected(self):
+        with self.assertRaises(ValueError):
+            score_batch(MODEL, self.scaler, [{"utilization": float("nan"), "income_k": 40.0}])
+
+    def test_infinite_feature_value_is_rejected(self):
+        with self.assertRaises(ValueError):
+            score_batch(MODEL, self.scaler, [{"utilization": 0.5, "income_k": float("inf")}])
+
     def test_scaler_without_a_model_feature_is_rejected(self):
         partial = FrozenScaler({"utilization": FeatureStats(0.5, 0.29)})
         with self.assertRaises(ValueError):
