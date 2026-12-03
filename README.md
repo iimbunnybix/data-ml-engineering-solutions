@@ -101,6 +101,7 @@ Every problem folder has the same structure:
 | 084 | [Offline evaluation reported AUC 0.98 for a fraud model that gave almost every transaction the same score](problems/084-tied-scores-sorted-by-label-inflate-auc) |
 | 085 | [Order count in the finance report was 3% below the orders table, and the "cancelled by stock-out" tile showed 0%](problems/085-flattening-item-lists-drops-orders-with-no-items) |
 | 086 | [The "top campaigns" dashboard was full of campaigns with a handful of clicks, and budget moved to ads that converted no better than average](problems/086-ranking-by-raw-conversion-rate-crowns-tiny-campaigns) |
+| 087 | [The fraud model's weekly report said 68% precision while most blocked customers were legitimate](problems/087-stratified-review-sample-unweighted-precision-overstated) |
 <!-- INDEX:END -->
 
 ## Run the tests
