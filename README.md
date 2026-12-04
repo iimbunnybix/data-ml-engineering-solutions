@@ -103,6 +103,7 @@ Every problem folder has the same structure:
 | 086 | [The "top campaigns" dashboard was full of campaigns with a handful of clicks, and budget moved to ads that converted no better than average](problems/086-ranking-by-raw-conversion-rate-crowns-tiny-campaigns) |
 | 087 | [The fraud model's weekly report said 68% precision while most blocked customers were legitimate](problems/087-stratified-review-sample-unweighted-precision-overstated) |
 | 088 | [One in five "winning" A/B tests was a variant identical to control](problems/088-daily-peeking-at-ab-test-declares-false-winners) |
+| 089 | [Almost half of our A/A tests showed a "significant" click-through change](problems/089-pageview-level-ab-test-flags-no-effect-changes-as-wins) |
 <!-- INDEX:END -->
 
 ## Run the tests
