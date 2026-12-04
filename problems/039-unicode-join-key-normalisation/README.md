@@ -34,7 +34,8 @@ nowhere, and the job reported success.
 
 - **One `normalise_key`, applied to both sides.** Unicode NFKC (full-width →
   ASCII, no-break space → space, decomposed accents → composed), remove
-  zero-width and BOM characters, trim and collapse whitespace, then
+  invisible format characters (Unicode category `Cf`: zero-width spaces,
+  BOM, direction marks, bidi isolates, soft hyphens), trim and collapse whitespace, then
   `casefold()`. With it, all 2,000 customers match.
 - **Match-rate report.** `normalised_join` returns a `JoinReport` with the
   matched pairs, unmatched billing accounts and unmatched CRM customers. Here

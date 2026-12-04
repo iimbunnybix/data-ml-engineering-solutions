@@ -17,8 +17,10 @@ from dataclasses import dataclass, field
 # NFKC maps compatibility characters (full-width letters and digits, no-break
 # space, ligatures) to their plain form and composes accents (NFD -> NFC).
 UNICODE_FORM = "NFKC"
-# Format characters that are invisible in every UI but break string equality.
-INVISIBLE_CHARACTERS = ("​", "‌", "‍", "⁠", "﻿")
+# Unicode category "Cf" (format characters): zero-width spaces and joiners,
+# the BOM, left-to-right / right-to-left marks, bidi isolates, soft hyphens.
+# They are invisible in every UI but break string equality.
+INVISIBLE_CATEGORY = "Cf"
 MIN_MATCH_RATE = 0.98
 UNMATCHED_OWNER = "UNMATCHED"
 
@@ -70,11 +72,19 @@ def naive_join(customers: list[dict], accounts: list[dict]) -> list[tuple[dict, 
 
 # --- Fixed job ----------------------------------------------------------------
 
+def remove_invisible_characters(text: str) -> str:
+    """Drop every format character, not just a hand-picked list of them."""
+    kept = []
+    for character in text:
+        if unicodedata.category(character) != INVISIBLE_CATEGORY:
+            kept.append(character)
+    return "".join(kept)
+
+
 def normalise_key(raw_key: str) -> str:
     """Canonical form of a key, applied identically to both sides of the join."""
     text = unicodedata.normalize(UNICODE_FORM, raw_key)
-    for character in INVISIBLE_CHARACTERS:
-        text = text.replace(character, "")
+    text = remove_invisible_characters(text)
     # split() with no argument splits on any Unicode whitespace, so this
     # trims the ends and collapses inner runs to one ordinary space.
     text = " ".join(text.split())

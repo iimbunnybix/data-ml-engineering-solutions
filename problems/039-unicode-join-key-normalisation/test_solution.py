@@ -94,6 +94,15 @@ class FixNormaliseKey(unittest.TestCase):
     def test_zero_width_characters_are_removed(self):
         self.assertEqual(normalise_key("ACME​-01﻿"), "acme-01")
 
+    def test_left_to_right_mark_is_removed(self):
+        self.assertEqual(normalise_key("\u200eACME-0001"), "acme-0001")
+
+    def test_soft_hyphen_is_removed(self):
+        self.assertEqual(normalise_key("ACME-0001\u00ad"), "acme-0001")
+
+    def test_bidi_isolate_characters_are_removed(self):
+        self.assertEqual(normalise_key("\u2066ACME-0001\u2069"), "acme-0001")
+
     def test_decomposed_accents_match_composed_ones(self):
         self.assertEqual(normalise_key("Café-01"), normalise_key("Café-01"))
 
