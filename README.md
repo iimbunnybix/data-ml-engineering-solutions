@@ -106,6 +106,7 @@ Every problem folder has the same structure:
 | 089 | [Almost half of our A/A tests showed a "significant" click-through change](problems/089-pageview-level-ab-test-flags-no-effect-changes-as-wins) |
 | 090 | [The new churn model predicted almost no churn for consumers](problems/090-dropna-on-optional-column-trains-churn-model-on-business-users-only) |
 | 091 | [New products sold about a third less than forecast, launch after launch](problems/091-forecast-trained-on-current-catalog-overestimates-new-launches) |
+| 092 | [Delivered orders still showed "Shipped" in the app, and support got "where is my parcel?" tickets](problems/092-string-sorted-timestamps-show-delivered-orders-as-shipped) |
 <!-- INDEX:END -->
 
 ## Run the tests
