@@ -82,6 +82,41 @@ class FixParseEvent(unittest.TestCase):
         self.assertRejectedWith("[1, 2]", "not_an_object")
 
 
+class FixHostileLines(unittest.TestCase):
+    """Lines that make json/math raise something other than JSONDecodeError."""
+
+    def assertRejectedWith(self, line: str, reason: str) -> None:
+        with self.assertRaises(RowRejected) as caught:
+            parse_event(line)
+        self.assertEqual(caught.exception.reason, reason)
+
+    def test_integer_amount_too_large_for_a_float_is_not_finite(self):
+        huge_amount = "1" + "0" * 400
+        line = good_line().replace("10.0", huge_amount)
+        self.assertRejectedWith(line, "amount_not_finite")
+
+    def test_integer_with_thousands_of_digits_is_invalid_json(self):
+        # Python 3.11+ refuses to parse ints longer than 4,300 digits.
+        line = good_line().replace("10.0", "9" * 5000)
+        self.assertIn(self._reason(line), {"invalid_json", "amount_not_finite"})
+
+    def test_deeply_nested_line_is_invalid_json(self):
+        self.assertRejectedWith("[" * 100_000, "invalid_json")
+
+    def test_one_hostile_line_is_quarantined_and_the_rest_still_parse(self):
+        lines = [good_line("e1"), "[" * 100_000,
+                 good_line("e3").replace("10.0", "1" + "0" * 400)]
+        result = parse_batch(lines)
+        self.assertEqual([event.event_id for event in result.accepted], ["e1"])
+        self.assertEqual([row.line_number for row in result.rejected], [2, 3])
+
+    def _reason(self, line: str) -> str:
+        """The reject reason for a line that must be rejected."""
+        with self.assertRaises(RowRejected) as caught:
+            parse_event(line)
+        return caught.exception.reason
+
+
 class FixQuarantine(unittest.TestCase):
     def setUp(self):
         self.lines = make_batch()

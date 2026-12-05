@@ -84,7 +84,9 @@ def parse_event(line: str) -> PaymentEvent:
     """Parse one JSON line strictly, raising RowRejected with a reason code."""
     try:
         record = json.loads(line)
-    except json.JSONDecodeError:
+    except (ValueError, RecursionError):
+        # JSONDecodeError is a ValueError; plain ValueError comes from ints
+        # over Python's digit limit, RecursionError from very deep nesting.
         raise RowRejected("invalid_json") from None
     if not isinstance(record, dict):
         raise RowRejected("not_an_object")
@@ -96,7 +98,12 @@ def parse_event(line: str) -> PaymentEvent:
     # bool is a subclass of int in Python, so exclude it explicitly.
     if isinstance(amount, bool) or not isinstance(amount, (int, float)):
         raise RowRejected("amount_not_a_number")
-    # json.loads accepts NaN and Infinity, which would poison every sum.
+    # json.loads accepts NaN and Infinity, which would poison every sum, and
+    # integers too large for a float raise OverflowError on conversion.
+    try:
+        amount = float(amount)
+    except OverflowError:
+        raise RowRejected("amount_not_finite") from None
     if not math.isfinite(amount):
         raise RowRejected("amount_not_finite")
     if amount < 0:
@@ -105,7 +112,7 @@ def parse_event(line: str) -> PaymentEvent:
         created_at = datetime.fromisoformat(record["created_at"])
     except (TypeError, ValueError):
         raise RowRejected("bad_created_at") from None
-    return PaymentEvent(str(record["event_id"]), float(amount),
+    return PaymentEvent(str(record["event_id"]), amount,
                         str(record["currency"]), created_at)
 
 
