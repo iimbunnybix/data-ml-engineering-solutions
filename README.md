@@ -108,6 +108,7 @@ Every problem folder has the same structure:
 | 091 | [New products sold about a third less than forecast, launch after launch](problems/091-forecast-trained-on-current-catalog-overestimates-new-launches) |
 | 092 | [Delivered orders still showed "Shipped" in the app, and support got "where is my parcel?" tickets](problems/092-string-sorted-timestamps-show-delivered-orders-as-shipped) |
 | 093 | [The sampled product dashboard showed checkout conversion at 0.8% when the real number was 8%](problems/093-event-level-sampling-shows-checkout-conversion-ten-times-too-low) |
+| 094 | [Every retrain of the click-trained search ranker put the same old products back at the top](problems/094-click-trained-ranker-keeps-old-top-results-because-of-position-bias) |
 <!-- INDEX:END -->
 
 ## Run the tests
