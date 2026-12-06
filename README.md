@@ -107,6 +107,7 @@ Every problem folder has the same structure:
 | 090 | [The new churn model predicted almost no churn for consumers](problems/090-dropna-on-optional-column-trains-churn-model-on-business-users-only) |
 | 091 | [New products sold about a third less than forecast, launch after launch](problems/091-forecast-trained-on-current-catalog-overestimates-new-launches) |
 | 092 | [Delivered orders still showed "Shipped" in the app, and support got "where is my parcel?" tickets](problems/092-string-sorted-timestamps-show-delivered-orders-as-shipped) |
+| 093 | [The sampled product dashboard showed checkout conversion at 0.8% when the real number was 8%](problems/093-event-level-sampling-shows-checkout-conversion-ten-times-too-low) |
 <!-- INDEX:END -->
 
 ## Run the tests
