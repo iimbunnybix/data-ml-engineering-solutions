@@ -110,6 +110,7 @@ Every problem folder has the same structure:
 | 093 | [The sampled product dashboard showed checkout conversion at 0.8% when the real number was 8%](problems/093-event-level-sampling-shows-checkout-conversion-ten-times-too-low) |
 | 094 | [Every retrain of the click-trained search ranker put the same old products back at the top](problems/094-click-trained-ranker-keeps-old-top-results-because-of-position-bias) |
 | 095 | [The new "you may like" carousel scored 0.60 recall@10 offline, then filled half its slots with things customers already owned and CTR dropped](problems/095-recommender-recall-counts-already-owned-items-as-hits) |
+| 096 | [Fraud model's "flagged on this card in the last 24h" feature gave 0.999 AUC offline and caught about a third of fraud in production](problems/096-self-inclusive-flagged-count-feature-leaks-fraud-label) |
 <!-- INDEX:END -->
 
 ## Run the tests
