@@ -23,6 +23,19 @@ class BundleError(Exception):
     """Raised when a model bundle is inconsistent and must not serve traffic."""
 
 
+def stable_sigmoid(logit: float) -> float:
+    """Map a logit to (0, 1) without overflowing for very large magnitudes.
+
+    WHY: math.exp(-logit) raises OverflowError once -logit is above ~709, so a
+    single extreme transaction would crash scoring. Exponentiating only a
+    non-positive number keeps the result finite on both sides.
+    """
+    if logit >= 0:
+        return 1.0 / (1.0 + math.exp(-logit))
+    exp_logit = math.exp(logit)
+    return exp_logit / (1.0 + exp_logit)
+
+
 @dataclass(frozen=True)
 class LinearModel:
     """A tiny logistic-regression model: score = sigmoid(weights . features + bias)."""
@@ -36,7 +49,7 @@ class LinearModel:
         total = self.bias
         for weight, value in zip(self.weights, features):
             total += weight * value
-        return 1.0 / (1.0 + math.exp(-total))
+        return stable_sigmoid(total)
 
 
 @dataclass(frozen=True)

@@ -99,5 +99,19 @@ class FixVersionedBundle(Fixture):
         self.assertAlmostEqual(rate, TARGET_REVIEW_RATE, delta=0.0005)
 
 
+class FixExtremeLogits(unittest.TestCase):
+    def test_extreme_negative_logit_scores_near_zero_without_crashing(self):
+        model = LinearModel(version="x", weights=(1.0,), bias=0.0)
+        self.assertAlmostEqual(model.score((-800.0,)), 0.0)
+
+    def test_extreme_positive_logit_scores_near_one_without_crashing(self):
+        model = LinearModel(version="x", weights=(1.0,), bias=0.0)
+        self.assertAlmostEqual(model.score((800.0,)), 1.0)
+
+    def test_zero_logit_scores_one_half(self):
+        model = LinearModel(version="x", weights=(1.0,), bias=0.0)
+        self.assertEqual(model.score((0.0,)), 0.5)
+
+
 if __name__ == "__main__":
     unittest.main()
