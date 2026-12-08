@@ -34,6 +34,8 @@ set of days loaded had no holes.
    `unparseable` instead of being silently compared.
 2. Two folders for the same date (`dt=2026-10-09` and `dt=2026-10-9`) raise
    `PartitionConflict`, because loading both would double count the day.
+   A duplicate of a day at or before the watermark is already loaded, so it
+   is reported in `old_conflicts` for clean-up instead of blocking every run.
 3. The watermark is a `date`. New partitions are those after it, loaded in
    date order.
 4. Days between the watermark and the newest partition that have no folder

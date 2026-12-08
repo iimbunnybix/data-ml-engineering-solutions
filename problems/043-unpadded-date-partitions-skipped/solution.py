@@ -31,6 +31,9 @@ class LoadPlan:
     to_load: list[str] = field(default_factory=list)
     unparseable: list[str] = field(default_factory=list)
     missing_days: list[date] = field(default_factory=list)
+    # Two spellings of a day that is already loaded: reported for clean-up,
+    # but they must not block new days from loading.
+    old_conflicts: list[list[str]] = field(default_factory=list)
     new_watermark: date | None = None
 
 
@@ -56,21 +59,32 @@ def parse_partition_date(name: str) -> date | None:
         return None
 
 
-def partitions_by_date(partition_names: list[str]) -> tuple[dict[date, str], list[str]]:
-    """Map each date to its partition name; also return names that do not parse."""
+def partitions_by_date(partition_names: list[str], watermark: date
+                       ) -> tuple[dict[date, str], list[str], list[list[str]]]:
+    """Map each date to its partition name.
+
+    Also returns names that do not parse and duplicate spellings of days at or
+    before ``watermark`` (already loaded, so they only need cleaning up).
+    """
     by_date: dict[date, str] = {}
     unparseable: list[str] = []
+    old_conflicts: list[list[str]] = []
     for name in partition_names:
         day = parse_partition_date(name)
         if day is None:
             unparseable.append(name)
             continue
         if day in by_date:
+            if day <= watermark:
+                # Already loaded and never loaded again: nothing to double
+                # count, so report it instead of stopping every future run.
+                old_conflicts.append([by_date[day], name])
+                continue
             # Loading both would double count the day; loading one would be a
             # guess. A person has to decide which folder is the real one.
             raise PartitionConflict(f"{by_date[day]!r} and {name!r} are both {day}")
         by_date[day] = name
-    return by_date, sorted(unparseable)
+    return by_date, sorted(unparseable), old_conflicts
 
 
 def missing_days_between(start_exclusive: date, end_inclusive: date,
@@ -92,8 +106,9 @@ def plan_incremental_load(partition_names: list[str], watermark: date) -> LoadPl
     after it, so a missing day is retried next run instead of being stepped
     over for good when it lands late.
     """
-    by_date, unparseable = partitions_by_date(partition_names)
-    plan = LoadPlan(unparseable=unparseable, new_watermark=watermark)
+    by_date, unparseable, old_conflicts = partitions_by_date(partition_names, watermark)
+    plan = LoadPlan(unparseable=unparseable, new_watermark=watermark,
+                    old_conflicts=old_conflicts)
     new_days = sorted(day for day in by_date if day > watermark)
     if not new_days:
         return plan

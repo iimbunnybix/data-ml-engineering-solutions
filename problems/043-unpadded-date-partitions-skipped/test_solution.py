@@ -83,6 +83,12 @@ class FixIncrementalPlan(unittest.TestCase):
         with self.assertRaises(PartitionConflict):
             plan_incremental_load(["dt=2026-10-09", "dt=2026-10-9"], SEPTEMBER_30)
 
+    def test_duplicate_of_an_already_loaded_day_does_not_block_new_days(self):
+        names = ["dt=2026-01-05", "dt=2026-1-5", "dt=2026-10-9"]
+        plan = plan_incremental_load(names, date(2026, 10, 8))
+        self.assertEqual(plan.to_load, ["dt=2026-10-9"])
+        self.assertEqual(plan.old_conflicts, [["dt=2026-01-05", "dt=2026-1-5"]])
+
     def test_unparseable_names_are_reported_not_loaded(self):
         plan = plan_incremental_load(["dt=2026-10-1", "dt=20261002"], SEPTEMBER_30)
         self.assertEqual(plan.to_load, ["dt=2026-10-1"])
