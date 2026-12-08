@@ -54,6 +54,13 @@ class FixParsing(unittest.TestCase):
     def test_impossible_date_is_not_parsed(self):
         self.assertIsNone(parse_partition_date("dt=2026-02-30"))
 
+    def test_name_with_trailing_newline_is_not_parsed(self):
+        self.assertIsNone(parse_partition_date("dt=2026-10-9\n"))
+
+    def test_non_ascii_digits_are_not_parsed(self):
+        arabic_indic_name = "dt=" + "\u0662\u0660\u0662\u0666-\u0661\u0660-\u0669"
+        self.assertIsNone(parse_partition_date(arabic_indic_name))
+
     def test_unrelated_folder_is_not_parsed(self):
         self.assertIsNone(parse_partition_date("_temporary"))
 

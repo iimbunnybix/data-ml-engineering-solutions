@@ -15,8 +15,9 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 
 # Accepts "dt=2026-10-09" and the unpadded "dt=2026-10-9"; anything else is
-# rejected instead of guessed at.
-PARTITION_PATTERN = re.compile(r"^dt=(\d{4})-(\d{1,2})-(\d{1,2})$")
+# rejected instead of guessed at. [0-9] (not \d, which matches any Unicode
+# digit) and fullmatch (not $, which allows a trailing newline) keep it strict.
+PARTITION_PATTERN = re.compile(r"dt=([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})")
 ONE_DAY = timedelta(days=1)
 
 
@@ -48,7 +49,7 @@ def naive_new_partitions(partition_names: list[str], last_loaded: str) -> list[s
 
 def parse_partition_date(name: str) -> date | None:
     """Return the date a partition name stands for, or None if it is not one."""
-    match = PARTITION_PATTERN.match(name)
+    match = PARTITION_PATTERN.fullmatch(name)
     if match is None:
         return None
     year, month, day = (int(part) for part in match.groups())
