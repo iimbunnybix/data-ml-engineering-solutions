@@ -112,6 +112,7 @@ Every problem folder has the same structure:
 | 095 | [The new "you may like" carousel scored 0.60 recall@10 offline, then filled half its slots with things customers already owned and CTR dropped](problems/095-recommender-recall-counts-already-owned-items-as-hits) |
 | 096 | [Fraud model's "flagged on this card in the last 24h" feature gave 0.999 AUC offline and caught about a third of fraud in production](problems/096-self-inclusive-flagged-count-feature-leaks-fraud-label) |
 | 097 | [Churn model forecast 64 cancellations for the year and 220 customers actually left](problems/097-churn-model-trained-on-daily-snapshots-predicts-a-fraction-of-real-churn) |
+| 098 | [Backtest said the merchant-risk rule caught 100% of fraud; live it caught about half and most flags were false alarms](problems/098-backtest-joins-features-before-they-were-published-live-recall-far-lower) |
 <!-- INDEX:END -->
 
 ## Run the tests
