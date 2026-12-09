@@ -38,7 +38,13 @@ feedback loop: the model's own decisions decide which labels it gets.
    transaction as `1 / propensity` transactions, so the explored slice stands
    in for all the declined traffic. On one simulated period, the true fraud
    rate of all traffic is 11.3%; the weighted estimate from labelled rows is
-   12.6%, while the plain labelled rate is 2.8%.
+   12.6%, while the plain labelled rate is 2.8%. Be clear about what this
+   does here: the policy decides per segment, so inside one segment every
+   labelled row has the same propensity and the weight cancels out. The
+   per-segment model is therefore identical with or without weights; the
+   loop is fixed by steps 1 and 4. Weighting matters for pooled numbers like
+   the overall rate above, and as soon as the policy decides on finer
+   features (amount, merchant) than the model groups by.
 4. **No data keeps the old estimate.** `weighted_retrain` keeps the previous
    model's value for a segment with no labels instead of using the average.
 

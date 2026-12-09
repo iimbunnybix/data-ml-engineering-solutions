@@ -5,9 +5,13 @@ chargeback label. The nightly retrain only had labels for approved traffic,
 saw no examples from that segment, fell back to the average fraud rate, and
 the next model approved the segment again, which then let the fraud through.
 The model flipped between blocking and approving it on every retrain. This
-module keeps a small, random exploration slice of would-be declines, logs
-each approval's probability (propensity), and retrains with inverse-propensity
-weights so estimates reflect all traffic, not just what the last model let in.
+module keeps a small, random exploration slice of would-be declines so every
+segment keeps getting labels, and keeps the previous estimate when a segment
+has none. It also logs each approval's probability (propensity) for
+inverse-propensity weighting. Note: because the policy decides per segment,
+every labelled row in one segment has the same propensity and the weight
+cancels; IPW matters for pooled estimates (the overall rate) or when the
+policy decides on finer features than the model groups by.
 """
 from __future__ import annotations
 
@@ -107,6 +111,9 @@ def weighted_retrain(labelled: list[Transaction], segments: list[str],
                      previous_model: dict[str, float]) -> dict[str, float]:
     """Retrain per segment with propensity weights.
 
+    Within one segment all propensities are equal (the policy decides per
+    segment), so this equals the plain labelled rate; the weighting only
+    changes results once decisions use finer features than the segment.
     If a segment still has no labels, keep the previous estimate: "no data"
     must never be read as "average risk".
     """

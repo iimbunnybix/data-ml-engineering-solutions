@@ -89,6 +89,13 @@ class FixExplorationAndWeighting(unittest.TestCase):
         true_rate = sum(1 for item in decided if item.is_fraud) / len(decided)
         self.assertLess(unweighted, true_rate / 2)
 
+    def test_per_segment_weighted_rate_equals_plain_labelled_rate(self):
+        labelled = labelled_only(one_period(BLOCKING_MODEL, EXPLORATION_RATE))
+        for segment in SEGMENTS:
+            rows = [item for item in labelled if item.segment == segment]
+            plain = sum(1 for item in rows if item.is_fraud) / len(rows)
+            self.assertAlmostEqual(weighted_fraud_rate(rows), plain, places=12)
+
     def test_segment_without_labels_keeps_previous_estimate(self):
         labelled = [Transaction("domestic_card", False, True, 1.0)]
         model = weighted_retrain(labelled, SEGMENTS, BLOCKING_MODEL)
