@@ -114,6 +114,7 @@ Every problem folder has the same structure:
 | 097 | [Churn model forecast 64 cancellations for the year and 220 customers actually left](problems/097-churn-model-trained-on-daily-snapshots-predicts-a-fraction-of-real-churn) |
 | 098 | [Backtest said the merchant-risk rule caught 100% of fraud; live it caught about half and most flags were false alarms](problems/098-backtest-joins-features-before-they-were-published-live-recall-far-lower) |
 | 099 | [Stores sold out of Easter stock on 3-6 April 2026, then sat on surplus two weeks later](problems/099-easter-holiday-flag-copied-from-last-year-forecast-misses-holiday-week) |
+| 100 | [Revenue dashboard showed ₹0 for a whole day although 5,000 orders loaded and every check was green](problems/100-every-order-amount-arrived-as-zero-row-checks-passed-revenue-showed-zero) |
 <!-- INDEX:END -->
 
 ## Run the tests
