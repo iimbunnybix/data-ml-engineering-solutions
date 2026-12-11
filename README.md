@@ -117,6 +117,7 @@ Every problem folder has the same structure:
 | 100 | [Revenue dashboard showed ₹0 for a whole day although 5,000 orders loaded and every check was green](problems/100-every-order-amount-arrived-as-zero-row-checks-passed-revenue-showed-zero) |
 | 101 | [Clickstream row counts fell 92% after a log shipper upgrade, and the loader reported success](problems/101-clickstream-row-counts-fell-92-percent-after-log-shipper-upgrade) |
 | 102 | [The drift monitor alerted on most features every day, the channel was muted, and a real unit bug went unnoticed](problems/102-drift-monitor-paged-every-day-on-harmless-shifts-and-the-real-break-was-muted) |
+| 103 | [Semantic search returned random products after the embedding model upgrade](problems/103-semantic-search-returned-random-products-after-the-embedding-model-upgrade) |
 <!-- INDEX:END -->
 
 ## Run the tests
