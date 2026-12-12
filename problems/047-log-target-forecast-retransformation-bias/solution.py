@@ -42,12 +42,16 @@ class LogLinearModel:
 
 
 def log_costs_of(deliveries: list[Delivery]) -> list[float]:
-    """log(cost) of every delivery, rejecting costs the log cannot handle."""
+    """log(cost) of every delivery, rejecting values the log or the fit cannot handle."""
     log_costs = []
     for delivery in deliveries:
-        if delivery.cost <= 0:
+        # NaN fails every comparison and inf passes "> 0", so check finiteness
+        # explicitly; one such row would silently turn the whole model into NaN.
+        if not math.isfinite(delivery.distance_km):
+            raise ValueError(f"distance must be finite, got {delivery.distance_km}")
+        if not (math.isfinite(delivery.cost) and delivery.cost > 0):
             # log(0) is undefined; a zero-cost row is a data error, not a delivery.
-            raise ValueError(f"cost must be positive, got {delivery.cost}")
+            raise ValueError(f"cost must be positive and finite, got {delivery.cost}")
         log_costs.append(math.log(delivery.cost))
     return log_costs
 
@@ -85,9 +89,11 @@ def smearing_factor(model: LogLinearModel, training: list[Delivery]) -> float:
     """
     if not training:
         raise ValueError("need training deliveries to estimate the smearing factor")
+    # Validate exactly like fit_log_linear so a bad row fails loudly here too.
+    log_costs = log_costs_of(training)
     total = 0.0
-    for delivery in training:
-        residual = math.log(delivery.cost) - model.predict_log_cost(delivery.distance_km)
+    for delivery, log_cost in zip(training, log_costs):
+        residual = log_cost - model.predict_log_cost(delivery.distance_km)
         total += math.exp(residual)
     return total / len(training)
 

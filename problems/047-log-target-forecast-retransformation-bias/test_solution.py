@@ -102,6 +102,26 @@ class FixWithSmearingEstimator(unittest.TestCase):
         with self.assertRaises(ValueError):
             fit_log_linear([Delivery(1.0, 5.0), Delivery(2.0, 0.0)])
 
+    def test_nan_cost_row_is_rejected_by_the_fit(self):
+        with self.assertRaises(ValueError):
+            fit_log_linear(training_deliveries() + [Delivery(5.0, float("nan"))])
+
+    def test_infinite_cost_row_is_rejected_by_the_fit(self):
+        with self.assertRaises(ValueError):
+            fit_log_linear(training_deliveries() + [Delivery(5.0, float("inf"))])
+
+    def test_nan_distance_row_is_rejected_by_the_fit(self):
+        with self.assertRaises(ValueError):
+            fit_log_linear(training_deliveries() + [Delivery(float("nan"), 5.0)])
+
+    def test_nan_cost_row_is_rejected_by_the_smearing_factor(self):
+        with self.assertRaises(ValueError):
+            smearing_factor(self.model, training_deliveries() + [Delivery(5.0, float("nan"))])
+
+    def test_zero_cost_row_is_rejected_by_the_smearing_factor(self):
+        with self.assertRaises(ValueError):
+            smearing_factor(self.model, training_deliveries() + [Delivery(5.0, 0.0)])
+
     def test_identical_distances_cannot_be_fitted(self):
         with self.assertRaises(ValueError):
             fit_log_linear([Delivery(3.0, 5.0), Delivery(3.0, 7.0)])
