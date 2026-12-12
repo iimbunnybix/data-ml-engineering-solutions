@@ -93,10 +93,15 @@ class FixWithSmearingEstimator(unittest.TestCase):
         model = fit_log_linear(exact)
         self.assertAlmostEqual(smearing_factor(model, exact), 1.0, places=12)
 
-    def test_factor_is_never_below_one(self):
+    def test_factor_on_fitting_data_is_never_below_one(self):
         noisy = make_deliveries(random.Random(1), 50)
         model = fit_log_linear(noisy)
         self.assertGreaterEqual(smearing_factor(model, noisy), 1.0)
+
+    def test_factor_on_held_out_rows_can_be_below_one(self):
+        # Validation residuals do not average to zero, so Jensen's bound is gone.
+        held_out = make_deliveries(random.Random(6), 20)
+        self.assertLess(smearing_factor(self.model, held_out), 1.0)
 
     def test_zero_cost_row_is_rejected(self):
         with self.assertRaises(ValueError):

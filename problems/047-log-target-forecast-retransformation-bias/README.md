@@ -49,7 +49,10 @@ log-errors the gap is a factor of `exp(sigma² / 2)`, here `exp(0.18) = 1.197`.
   (Poisson/Gamma/Tweedie regression), or rescale predictions so their total
   matches a recent actual total (calibration). Both avoid the back-transform.
 - Smearing on training residuals is slightly optimistic for overfitted models;
-  residuals from a validation set are safer when the model is flexible.
+  residuals from a validation set are safer when the model is flexible. Note
+  the factor is only guaranteed to be >= 1 on the fitting data; on a small
+  validation set it can come out below 1 (0.9988 for 20 held-out rows in the
+  tests), so never clamp it.
 
 ## Run
 ```bash

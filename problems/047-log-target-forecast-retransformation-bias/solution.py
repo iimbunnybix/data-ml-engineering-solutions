@@ -84,8 +84,10 @@ def smearing_factor(model: LogLinearModel, training: list[Delivery]) -> float:
     """Duan's smearing estimate: mean of exp(residual) over the training data.
 
     exp(prediction) misses the spread of the errors. Averaging exp(residual)
-    puts that spread back without assuming the errors are normal. The result
-    is always >= 1 (Jensen's inequality), because mean residual is zero.
+    puts that spread back without assuming the errors are normal. On the
+    model's own fitting data the mean residual is zero, so the result is >= 1
+    (Jensen's inequality). On held-out (validation) rows the mean residual is
+    not zero and the factor can be below 1; do not clamp or assert it.
     """
     if not training:
         raise ValueError("need training deliveries to estimate the smearing factor")
