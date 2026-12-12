@@ -120,6 +120,7 @@ Every problem folder has the same structure:
 | 103 | [Semantic search returned random products after the embedding model upgrade](problems/103-semantic-search-returned-random-products-after-the-embedding-model-upgrade) |
 | 104 | [New fraud model beat the old one on paper and caught less fraud in production](problems/104-new-fraud-model-beat-the-old-one-on-paper-and-caught-less-fraud-in-production) |
 | 105 | [Blank income fields were the best fraud signal and mean imputation erased it: reviewers caught 7% of fraud](problems/105-blank-income-fields-were-the-best-fraud-signal-and-mean-imputation-erased-it) |
+| 106 | [Coaching lifted the worst stores' scores 17 points and the uncoached worst stores rose just as much](problems/106-coaching-lifted-the-worst-stores-scores-17-points-and-the-uncoached-worst-stores-rose-just-as-much) |
 <!-- INDEX:END -->
 
 ## Run the tests
