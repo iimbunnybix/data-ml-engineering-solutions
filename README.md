@@ -119,6 +119,7 @@ Every problem folder has the same structure:
 | 102 | [The drift monitor alerted on most features every day, the channel was muted, and a real unit bug went unnoticed](problems/102-drift-monitor-paged-every-day-on-harmless-shifts-and-the-real-break-was-muted) |
 | 103 | [Semantic search returned random products after the embedding model upgrade](problems/103-semantic-search-returned-random-products-after-the-embedding-model-upgrade) |
 | 104 | [New fraud model beat the old one on paper and caught less fraud in production](problems/104-new-fraud-model-beat-the-old-one-on-paper-and-caught-less-fraud-in-production) |
+| 105 | [Blank income fields were the best fraud signal and mean imputation erased it: reviewers caught 7% of fraud](problems/105-blank-income-fields-were-the-best-fraud-signal-and-mean-imputation-erased-it) |
 <!-- INDEX:END -->
 
 ## Run the tests
