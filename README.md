@@ -122,6 +122,7 @@ Every problem folder has the same structure:
 | 105 | [Blank income fields were the best fraud signal and mean imputation erased it: reviewers caught 7% of fraud](problems/105-blank-income-fields-were-the-best-fraud-signal-and-mean-imputation-erased-it) |
 | 106 | [Coaching lifted the worst stores' scores 17 points and the uncoached worst stores rose just as much](problems/106-coaching-lifted-the-worst-stores-scores-17-points-and-the-uncoached-worst-stores-rose-just-as-much) |
 | 107 | [Christmas Eve stock was forecast for December 23 because day-of-year shifted in the leap year](problems/107-christmas-eve-stock-was-forecast-for-december-23-because-day-of-year-shifted-in-the-leap-year) |
+| 108 | [Anomaly detector flagged every new store as a sales spike for its first two weeks](problems/108-anomaly-detector-flagged-every-new-store-as-a-sales-spike-for-its-first-two-weeks) |
 <!-- INDEX:END -->
 
 ## Run the tests
