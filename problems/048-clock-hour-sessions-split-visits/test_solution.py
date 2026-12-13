@@ -93,6 +93,9 @@ class FixWithInactivityGap(unittest.TestCase):
     def test_no_events_gives_no_sessions(self):
         self.assertEqual(gap_sessions([]), [])
 
+    def test_average_duration_of_no_sessions_is_zero(self):
+        self.assertEqual(average_duration_minutes(gap_sessions([])), 0.0)
+
     def test_non_positive_gap_is_rejected(self):
         with self.assertRaises(ValueError):
             gap_sessions(visit_across_eleven_oclock(), gap_seconds=0)

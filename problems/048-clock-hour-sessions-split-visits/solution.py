@@ -110,7 +110,13 @@ def gap_sessions(events: list[Event], gap_seconds: int = INACTIVITY_GAP_SECONDS)
 
 
 def average_duration_minutes(sessions: list[Session]) -> float:
-    """The dashboard's "average session length"."""
+    """The dashboard's "average session length"; 0.0 when there are no sessions.
+
+    A day or segment with no traffic is normal (a new region before launch), so
+    it must report zero instead of crashing the dashboard job.
+    """
+    if not sessions:
+        return 0.0
     total_seconds = 0
     for session in sessions:
         total_seconds += session.duration_seconds
