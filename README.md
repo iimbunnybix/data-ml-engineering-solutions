@@ -124,6 +124,7 @@ Every problem folder has the same structure:
 | 107 | [Christmas Eve stock was forecast for December 23 because day-of-year shifted in the leap year](problems/107-christmas-eve-stock-was-forecast-for-december-23-because-day-of-year-shifted-in-the-leap-year) |
 | 108 | [Anomaly detector flagged every new store as a sales spike for its first two weeks](problems/108-anomaly-detector-flagged-every-new-store-as-a-sales-spike-for-its-first-two-weeks) |
 | 109 | [Lookalike audience for our best customers was nearly half lapsing customers, matched on spend alone](problems/109-lookalike-audience-matched-on-spend-alone-because-features-were-not-scaled) |
+| 110 | [Fraud review queue skipped most of the riskiest payments because a few NaN scores broke the sort](problems/110-fraud-review-queue-skipped-most-of-the-riskiest-payments-because-a-few-nan-scores-broke-the-sort) |
 <!-- INDEX:END -->
 
 ## Run the tests
