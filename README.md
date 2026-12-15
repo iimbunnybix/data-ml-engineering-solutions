@@ -126,6 +126,7 @@ Every problem folder has the same structure:
 | 109 | [Lookalike audience for our best customers was nearly half lapsing customers, matched on spend alone](problems/109-lookalike-audience-matched-on-spend-alone-because-features-were-not-scaled) |
 | 110 | [Fraud review queue skipped most of the riskiest payments because a few NaN scores broke the sort](problems/110-fraud-review-queue-skipped-most-of-the-riskiest-payments-because-a-few-nan-scores-broke-the-sort) |
 | 111 | [Bakery baked 40 loaves a day for months while a third of customers found an empty shelf](problems/111-bakery-baked-40-loaves-a-day-for-months-while-a-third-of-customers-found-an-empty-shelf) |
+| 112 | [Fraud system blocked good customers and approved fraud after the labels were renamed](problems/112-fraud-system-blocked-good-customers-and-approved-fraud-after-the-labels-were-renamed) |
 <!-- INDEX:END -->
 
 ## Run the tests
