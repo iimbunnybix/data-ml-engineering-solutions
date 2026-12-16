@@ -127,6 +127,7 @@ Every problem folder has the same structure:
 | 110 | [Fraud review queue skipped most of the riskiest payments because a few NaN scores broke the sort](problems/110-fraud-review-queue-skipped-most-of-the-riskiest-payments-because-a-few-nan-scores-broke-the-sort) |
 | 111 | [Bakery baked 40 loaves a day for months while a third of customers found an empty shelf](problems/111-bakery-baked-40-loaves-a-day-for-months-while-a-third-of-customers-found-an-empty-shelf) |
 | 112 | [Fraud system blocked good customers and approved fraud after the labels were renamed](problems/112-fraud-system-blocked-good-customers-and-approved-fraud-after-the-labels-were-renamed) |
+| 113 | [The board report said customers kept 30 times more money in their wallets than they really did](problems/113-account-balances-summed-across-days-show-30-times-the-money) |
 <!-- INDEX:END -->
 
 ## Run the tests
