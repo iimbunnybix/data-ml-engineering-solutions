@@ -16,6 +16,9 @@ from dataclasses import dataclass
 # If more than this share of warehouse rows would be deleted in one run, the
 # key extract is more likely broken (empty result, wrong filter) than real.
 MAX_DELETE_FRACTION = 0.05
+# In a tiny table one normal delete is already above 5%, so a handful of
+# deletes is always allowed.
+ALWAYS_ALLOWED_DELETES = 5
 
 
 @dataclass(frozen=True)
@@ -61,38 +64,46 @@ def keys_to_delete(source_keys: set[int], warehouse: dict[int, CustomerRow]) -> 
     return sorted(missing)
 
 
-def check_delete_is_safe(delete_count: int, warehouse_size: int) -> None:
-    """Refuse to delete more than MAX_DELETE_FRACTION of the table in one run.
+def check_delete_is_safe(delete_count: int, warehouse_size: int,
+                         max_delete_fraction: float = MAX_DELETE_FRACTION) -> None:
+    """Refuse to delete more than `max_delete_fraction` of the table in one run.
 
     An extract that silently returned zero keys would otherwise look like
     "every customer was deleted" and empty the warehouse table.
     """
-    if warehouse_size == 0:
+    if delete_count == 0:
         return
-    if delete_count / warehouse_size > MAX_DELETE_FRACTION:
+    deletes_whole_table = delete_count == warehouse_size
+    if delete_count <= ALWAYS_ALLOWED_DELETES and not deletes_whole_table:
+        return
+    if delete_count / warehouse_size > max_delete_fraction:
         raise UnsafeDeleteError(
             f"refusing to delete {delete_count} of {warehouse_size} rows; "
             "check the source key extract")
 
 
-def reconcile_deletes(source_keys: set[int], warehouse: dict[int, CustomerRow]) -> list[int]:
+def reconcile_deletes(source_keys: set[int], warehouse: dict[int, CustomerRow],
+                      max_delete_fraction: float = MAX_DELETE_FRACTION) -> list[int]:
     """Delete warehouse rows whose key is gone from the source; return the deleted keys."""
     missing = keys_to_delete(source_keys, warehouse)
-    check_delete_is_safe(len(missing), len(warehouse))
+    check_delete_is_safe(len(missing), len(warehouse), max_delete_fraction)
     for customer_id in missing:
         del warehouse[customer_id]
     return missing
 
 
 def incremental_sync(source: dict[int, CustomerRow],
-                     warehouse: dict[int, CustomerRow], watermark: int) -> int:
+                     warehouse: dict[int, CustomerRow], watermark: int,
+                     max_delete_fraction: float = MAX_DELETE_FRACTION) -> int:
     """Fixed job: upsert changed rows, then reconcile deletes by primary key.
 
     The key list is cheap to extract (`SELECT customer_id FROM customers`, an
-    index-only scan) compared with re-copying whole rows.
+    index-only scan) compared with re-copying whole rows. An operator who has
+    checked a large cleanup is real passes a higher `max_delete_fraction` for
+    that one run.
     """
     new_watermark = naive_incremental_sync(source, warehouse, watermark)
-    reconcile_deletes(set(source.keys()), warehouse)
+    reconcile_deletes(set(source.keys()), warehouse, max_delete_fraction)
     return new_watermark
 
 

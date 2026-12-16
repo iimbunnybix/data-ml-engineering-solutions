@@ -99,6 +99,28 @@ class FixSafetyLimit(unittest.TestCase):
         source_keys = set(range(51, CUSTOMER_COUNT + 1))       # 50 of 1,000 missing
         self.assertEqual(len(reconcile_deletes(source_keys, warehouse)), 50)
 
+    def test_one_delete_in_a_tiny_table_is_allowed(self):
+        source = {key: CustomerRow(key, "active", FIRST_SYNC_TIME) for key in range(1, 11)}
+        warehouse = dict(source)
+        del source[1]                                          # 10% of the table
+        incremental_sync(source, warehouse, FIRST_SYNC_TIME)
+        self.assertEqual(warehouse, source)
+
+    def test_empty_extract_of_a_tiny_table_is_still_refused(self):
+        warehouse = {1: CustomerRow(1, "active", FIRST_SYNC_TIME)}
+        with self.assertRaises(UnsafeDeleteError):
+            reconcile_deletes(set(), warehouse)
+
+    def test_operator_can_approve_one_large_cleanup(self):
+        source = make_source()
+        warehouse = dict(source)
+        for customer_id in range(1, 61):                       # 6% of the table
+            del source[customer_id]
+        with self.assertRaises(UnsafeDeleteError):
+            incremental_sync(source, warehouse, FIRST_SYNC_TIME)
+        incremental_sync(source, warehouse, FIRST_SYNC_TIME, max_delete_fraction=0.10)
+        self.assertEqual(warehouse, source)
+
     def test_empty_warehouse_is_fine(self):
         self.assertEqual(reconcile_deletes(set(), {}), [])
 

@@ -30,7 +30,9 @@ seemed to "come back" between occasional full refreshes.
 - `check_delete_is_safe` refuses to delete more than 5% of the table in one run
   (`MAX_DELETE_FRACTION`). An extract that failed and returned zero keys would
   otherwise look like "everyone was deleted" and empty the table; the test
-  `test_empty_key_extract_does_not_wipe_the_table` covers that.
+  `test_empty_key_extract_does_not_wipe_the_table` covers that. Up to 5 deletes
+  (`ALWAYS_ALLOWED_DELETES`) are always fine unless they empty the table,
+  because in a 10-row table a single delete is already 10%.
 - The tests show the naive job leaving 30 extra rows and the fixed job making
   the warehouse equal to the source, with the update to customer 500 still
   applied.
@@ -38,8 +40,10 @@ seemed to "come back" between occasional full refreshes.
 ## Trade-offs
 - The key extract is O(table size) per run. For very large tables, compare
   per-range hashes or counts first and only list keys in ranges that differ.
-- The safety limit can block a real mass deletion (a big cleanup); that needs
-  an operator override, which is the point.
+- The safety limit blocks a real mass deletion too, including the first run
+  against a warehouse with a long backlog of stale rows. The sync then fails
+  until an operator checks the extract and approves one run with a higher
+  `max_delete_fraction`, which is the point.
 - Better long-term options are soft deletes (`deleted_at` set and synced like
   any update) or log-based CDC, which emits delete events directly. Both need
   changes in the source system; reconciliation works with what exists today.
