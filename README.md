@@ -130,6 +130,7 @@ Every problem folder has the same structure:
 | 113 | [The board report said customers kept 30 times more money in their wallets than they really did](problems/113-account-balances-summed-across-days-show-30-times-the-money) |
 | 114 | [A better checkout page was thrown away because the A/B test showed "no effect" among users who never opened checkout](problems/114-ab-test-counts-users-who-never-reached-the-changed-page) |
 | 115 | [Shelves were empty on most days after the forecast model with the "lowest error" went live](problems/115-forecast-chosen-by-percentage-error-orders-too-little) |
+| 116 | [Four in ten A/B tests had a "winner", but the shop's numbers did not improve](problems/116-ab-test-with-twenty-metrics-finds-winners-in-useless-changes) |
 <!-- INDEX:END -->
 
 ## Run the tests
