@@ -99,6 +99,14 @@ class FixValidation(unittest.TestCase):
     def test_empty_file_with_header_loads_no_rows(self):
         self.assertEqual(load_orders(HEADER + "\n"), [])
 
+    def test_short_row_is_rejected_instead_of_loading_a_sku_named_none(self):
+        with self.assertRaisesRegex(ValueError, "line 2"):
+            load_orders("order_id,zip_code,amount,sku\nA1,02134,10.00\n")
+
+    def test_row_with_extra_fields_is_rejected_with_its_line_number(self):
+        with self.assertRaisesRegex(ValueError, "line 2"):
+            load_orders(HEADER + "\nA1,02134,7,10.00,EXTRA\n")
+
 
 if __name__ == "__main__":
     unittest.main()

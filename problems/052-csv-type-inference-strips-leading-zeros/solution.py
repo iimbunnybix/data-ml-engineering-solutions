@@ -60,6 +60,18 @@ def validate_zip_code(zip_code: str) -> None:
         raise ValueError(f"invalid ZIP code {zip_code!r}")
 
 
+def check_field_count(record: dict[str | None, object], line_number: int) -> None:
+    """Reject a row with too few or too many fields, naming its line.
+
+    DictReader does not complain about either: it fills missing fields with
+    the value None and collects extra fields under the key None.
+    """
+    if None in record:
+        raise ValueError(f"line {line_number}: more fields than columns")
+    if None in record.values():
+        raise ValueError(f"line {line_number}: fewer fields than columns")
+
+
 def load_orders(csv_text: str,
                 schema: dict[str, Callable[[str], object]] = ORDER_SCHEMA) -> list[dict[str, object]]:
     """Fixed loader: convert each column with the schema's parser, validate ZIP codes."""
@@ -67,6 +79,7 @@ def load_orders(csv_text: str,
     check_columns(list(reader.fieldnames or []), schema)
     rows = []
     for record in reader:
+        check_field_count(record, reader.line_num)
         row = {}
         for column, raw in record.items():
             row[column] = schema[column](raw)

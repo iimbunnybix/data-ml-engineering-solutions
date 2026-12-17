@@ -29,6 +29,8 @@ numbers. Spreadsheets do the same thing when someone opens and re-saves a file.
   number; identifier columns stay exactly as written.
 - `check_columns` rejects files whose header differs from the schema instead
   of silently guessing types for unknown columns.
+- `check_field_count` rejects rows with missing or extra fields and names the
+  line, so a cut-off row cannot load as revenue for a product called "None".
 - `validate_zip_code` requires exactly five digits, so a file where zeros were
   already stripped upstream (for example, re-saved in a spreadsheet) fails the
   load instead of quietly producing unknown regions.
