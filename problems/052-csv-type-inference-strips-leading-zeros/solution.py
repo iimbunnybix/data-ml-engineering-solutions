@@ -12,10 +12,23 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 from typing import Callable
 
 UNKNOWN_REGION = "unknown"
 ZIP_CODE_LENGTH = 5
+
+
+def parse_amount(raw: str) -> float:
+    """Parse a money amount, refusing the "nan" and "inf" that float() accepts.
+
+    A single NaN would turn the revenue total of its whole SKU into NaN.
+    """
+    amount = float(raw)
+    if not math.isfinite(amount):
+        raise ValueError(f"amount is not a finite number: {raw!r}")
+    return amount
+
 
 # The fixed loader's contract: only these columns are numbers. Everything not
 # listed stays a string, because "looks like a number" is not "is a number".
@@ -23,7 +36,7 @@ ORDER_SCHEMA: dict[str, Callable[[str], object]] = {
     "order_id": str,
     "zip_code": str,
     "sku": str,
-    "amount": float,
+    "amount": parse_amount,
 }
 
 

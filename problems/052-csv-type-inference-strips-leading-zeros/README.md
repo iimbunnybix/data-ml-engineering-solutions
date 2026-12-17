@@ -26,7 +26,8 @@ numbers. Spreadsheets do the same thing when someone opens and re-saves a file.
 
 ## Solution
 - `load_orders` uses an explicit `ORDER_SCHEMA`: only `amount` is parsed as a
-  number; identifier columns stay exactly as written.
+  number; identifier columns stay exactly as written. `parse_amount` refuses
+  `nan` and `inf`, which `float()` accepts and which would spoil a SKU's total.
 - `check_columns` rejects files whose header differs from the schema instead
   of silently guessing types for unknown columns.
 - `check_field_count` rejects rows with missing or extra fields and names the

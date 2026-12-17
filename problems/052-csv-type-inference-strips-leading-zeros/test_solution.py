@@ -107,6 +107,12 @@ class FixValidation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "line 2"):
             load_orders(HEADER + "\nA1,02134,7,10.00,EXTRA\n")
 
+    def test_amounts_that_are_not_finite_numbers_are_rejected(self):
+        for bad_amount in ("nan", "inf", "-Infinity"):
+            with self.subTest(amount=bad_amount):
+                with self.assertRaises(ValueError):
+                    load_orders(HEADER + f"\nA1,02134,7,{bad_amount}\n")
+
 
 if __name__ == "__main__":
     unittest.main()
