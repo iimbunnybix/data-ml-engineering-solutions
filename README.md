@@ -132,6 +132,7 @@ Every problem folder has the same structure:
 | 115 | [Shelves were empty on most days after the forecast model with the "lowest error" went live](problems/115-forecast-chosen-by-percentage-error-orders-too-little) |
 | 116 | [Four in ten A/B tests had a "winner", but the shop's numbers did not improve](problems/116-ab-test-with-twenty-metrics-finds-winners-in-useless-changes) |
 | 117 | [Lifetime-spend feature dropped to zero at every backfill chunk boundary](problems/117-lifetime-spend-feature-dropped-to-zero-at-every-backfill-chunk-boundary) |
+| 118 | [Age feature counted customers as 18 days before their birthday](problems/118-age-feature-counted-customers-as-18-days-before-their-birthday) |
 <!-- INDEX:END -->
 
 ## Run the tests
