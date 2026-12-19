@@ -133,6 +133,7 @@ Every problem folder has the same structure:
 | 116 | [Four in ten A/B tests had a "winner", but the shop's numbers did not improve](problems/116-ab-test-with-twenty-metrics-finds-winners-in-useless-changes) |
 | 117 | [Lifetime-spend feature dropped to zero at every backfill chunk boundary](problems/117-lifetime-spend-feature-dropped-to-zero-at-every-backfill-chunk-boundary) |
 | 118 | [Age feature counted customers as 18 days before their birthday](problems/118-age-feature-counted-customers-as-18-days-before-their-birthday) |
+| 119 | [Every order landed in the "unknown customer" segment after the customer file switched to CSV and IDs became strings](problems/119-every-order-landed-in-the-unknown-customer-segment-after-the-customer-file-switched-to-csv-and-ids-became-strings) |
 <!-- INDEX:END -->
 
 ## Run the tests
