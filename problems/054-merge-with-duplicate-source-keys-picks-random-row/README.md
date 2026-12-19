@@ -39,6 +39,9 @@ source must have one row per key before it reaches the MERGE.
 - `fixed_merge` only overwrites a target row with a source row that is at
   least as new, so reloading an old file (a retry or backfill) cannot roll
   a status back.
+- `updated_at` is a full timestamp (epoch minutes), not minute-of-day.
+  The target table outlives each daily file, so a 05:00 change tomorrow
+  must compare as newer than a 15:00 change today.
 - With the fix, all 2,000 keys hold their true latest row.
 
 ## Trade-offs

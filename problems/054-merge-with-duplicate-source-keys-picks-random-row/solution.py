@@ -21,7 +21,13 @@ MAX_CHANGES_PER_DAY = 4
 
 @dataclass(frozen=True)
 class StatusChange:
-    """One row of the export. updated_at is minutes since the start of the day."""
+    """One row of the export.
+
+    updated_at is a full timestamp in minutes since the Unix epoch, not minutes
+    since the start of the day: the target table lives across many daily
+    loads, so a minute-of-day value would make a 05:00 change on day 2 look
+    older than a 15:00 change on day 1.
+    """
     subscription_id: int
     status: str
     updated_at: int
@@ -84,7 +90,13 @@ def fixed_merge(target: dict[int, StatusChange], batch: list[StatusChange]) -> D
     return result
 
 
-def simulate_daily_export(subscription_count: int, rng: random.Random) -> list[StatusChange]:
+def day_start_minute(day_number: int) -> int:
+    """Epoch minute at which day `day_number` (0 = 1970-01-01) begins."""
+    return day_number * MINUTES_PER_DAY
+
+
+def simulate_daily_export(subscription_count: int, rng: random.Random,
+                          day_number: int = 0) -> list[StatusChange]:
     """Each subscription changes status 1-4 times; rows come back shuffled.
 
     Shuffling stands in for file parts loaded in parallel: the order rows
@@ -95,7 +107,8 @@ def simulate_daily_export(subscription_count: int, rng: random.Random) -> list[S
         change_count = rng.randint(1, MAX_CHANGES_PER_DAY)
         minutes = sorted(rng.sample(range(MINUTES_PER_DAY), change_count))
         for minute in minutes:
-            batch.append(StatusChange(subscription_id, rng.choice(STATUSES), minute))
+            timestamp = day_start_minute(day_number) + minute
+            batch.append(StatusChange(subscription_id, rng.choice(STATUSES), timestamp))
     rng.shuffle(batch)
     return batch
 

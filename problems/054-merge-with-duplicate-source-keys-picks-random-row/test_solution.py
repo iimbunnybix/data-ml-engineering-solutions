@@ -3,6 +3,7 @@ import unittest
 
 from solution import (
     StatusChange,
+    day_start_minute,
     count_wrong_keys,
     dedupe_batch,
     fixed_merge,
@@ -88,6 +89,22 @@ class FixDedupeBeforeMerge(unittest.TestCase):
         target = {1: newer}
         fixed_merge(target, [StatusChange(1, "active", 300)])
         self.assertEqual(target, {1: newer})
+
+    def test_next_day_change_earlier_in_the_day_still_wins(self):
+        target: dict[int, StatusChange] = {}
+        # Day 1 at 15:00 the subscription is cancelled; day 2 at 05:00 it is reactivated.
+        fixed_merge(target, [StatusChange(1, "cancelled", day_start_minute(1) + 900)])
+        reactivated = StatusChange(1, "active", day_start_minute(2) + 300)
+        fixed_merge(target, [reactivated])
+        self.assertEqual(target, {1: reactivated})
+
+    def test_two_daily_loads_leave_every_key_with_its_latest_row(self):
+        day_one = simulate_daily_export(SUBSCRIPTIONS, random.Random(1), day_number=1)
+        day_two = simulate_daily_export(SUBSCRIPTIONS, random.Random(2), day_number=2)
+        target: dict[int, StatusChange] = {}
+        fixed_merge(target, day_one)
+        fixed_merge(target, day_two)
+        self.assertEqual(count_wrong_keys(target, true_final_status(day_one + day_two)), 0)
 
     def test_empty_batch_changes_nothing(self):
         target = {1: StatusChange(1, "active", 5)}
