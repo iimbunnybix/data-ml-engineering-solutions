@@ -137,6 +137,7 @@ Every problem folder has the same structure:
 | 120 | [Fraud alert threshold tuned for 90% precision delivered far less in production because it was tuned on training scores](problems/120-fraud-alert-threshold-tuned-for-90-percent-precision-delivered-far-less-in-production-because-it-was-tuned-on-training-scores) |
 | 121 | [Users who changed their email landed in both train and test because the split hashed the email](problems/121-users-who-changed-their-email-landed-in-both-train-and-test-because-the-split-hashed-the-email) |
 | 122 | [Daily revenue in the warehouse was off by hundreds of dollars because amounts were stored as float32](problems/122-daily-revenue-in-the-warehouse-was-off-by-hundreds-of-dollars-because-amounts-were-stored-as-float32) |
+| 123 | [Customers who order late at night got their "time to order" reminder at noon](problems/123-late-night-customers-got-order-reminders-at-noon-because-clock-times-were-averaged-as-plain-numbers) |
 <!-- INDEX:END -->
 
 ## Run the tests
