@@ -138,6 +138,7 @@ Every problem folder has the same structure:
 | 121 | [Users who changed their email landed in both train and test because the split hashed the email](problems/121-users-who-changed-their-email-landed-in-both-train-and-test-because-the-split-hashed-the-email) |
 | 122 | [Daily revenue in the warehouse was off by hundreds of dollars because amounts were stored as float32](problems/122-daily-revenue-in-the-warehouse-was-off-by-hundreds-of-dollars-because-amounts-were-stored-as-float32) |
 | 123 | [Customers who order late at night got their "time to order" reminder at noon](problems/123-late-night-customers-got-order-reminders-at-noon-because-clock-times-were-averaged-as-plain-numbers) |
+| 124 | [One customer profile contained the orders of several strangers, because similar names were linked in a chain](problems/124-one-customer-profile-swallowed-strangers-because-fuzzy-name-matches-were-chained) |
 <!-- INDEX:END -->
 
 ## Run the tests
