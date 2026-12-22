@@ -139,6 +139,7 @@ Every problem folder has the same structure:
 | 122 | [Daily revenue in the warehouse was off by hundreds of dollars because amounts were stored as float32](problems/122-daily-revenue-in-the-warehouse-was-off-by-hundreds-of-dollars-because-amounts-were-stored-as-float32) |
 | 123 | [Customers who order late at night got their "time to order" reminder at noon](problems/123-late-night-customers-got-order-reminders-at-noon-because-clock-times-were-averaged-as-plain-numbers) |
 | 124 | [One customer profile contained the orders of several strangers, because similar names were linked in a chain](problems/124-one-customer-profile-swallowed-strangers-because-fuzzy-name-matches-were-chained) |
+| 125 | [Top movers report was all new products and one-unit sellers because growth was ranked by percent change](problems/125-top-movers-report-was-all-new-products-and-one-unit-sellers-because-growth-was-ranked-by-percent-change) |
 <!-- INDEX:END -->
 
 ## Run the tests
