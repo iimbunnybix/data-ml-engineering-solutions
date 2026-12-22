@@ -51,9 +51,12 @@ def canonical_json(record: dict[str, Any]) -> str:
         if key not in VOLATILE_FIELDS:
             content[key] = normalise_value(value)
     # sort_keys fixes key order at every nesting level; compact separators fix
-    # whitespace; ensure_ascii=False so "é" and "é" produce the same text.
+    # whitespace. ensure_ascii=True writes every non-ASCII character as a
+    # \uXXXX escape: "Jos\u00e9" and "José" parse to the same string and so
+    # still match, and half an emoji ("\ud83d") stays a plain ASCII escape
+    # instead of a lone surrogate that cannot be encoded as UTF-8.
     return json.dumps(content, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False, allow_nan=False)
+                      ensure_ascii=True, allow_nan=False)
 
 
 def fingerprint(raw_json: str) -> str:

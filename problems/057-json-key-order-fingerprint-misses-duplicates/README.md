@@ -31,7 +31,10 @@ representations, and a byte-level hash sees each one as new.
   and whitespace no longer matter.
 - Write **whole-number floats as integers** (`250.0` → `250`), keep
   `true`/`false` distinct from `1`/`0`, and reject `NaN`/`Infinity`.
-- Use `ensure_ascii=False` so `"José"` and `"José"` give the same text.
+- Parsing first means `"Jos\u00e9"` and `"José"` become the same string.
+  The canonical text uses `ensure_ascii=True`, so every non-ASCII character
+  is written as a `\uXXXX` escape; an emoji cut in half (`"\ud83d"`) stays a
+  hashable ASCII escape instead of crashing the UTF-8 encoder.
 - **List order is kept**, because the order of line items is real content.
 
 With this, all five copies collapse to one event and revenue is ₹250.

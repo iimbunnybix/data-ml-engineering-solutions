@@ -41,6 +41,17 @@ class FixCanonicalFingerprint(unittest.TestCase):
     def test_unicode_escape_and_literal_character_match(self):
         self.assertEqual(fingerprint('{"name": "Jos\\u00e9"}'), fingerprint('{"name": "José"}'))
 
+    def test_cut_off_emoji_does_not_crash_the_batch(self):
+        # "\ud83d" is half of an emoji: a producer truncated text by UTF-16 length.
+        good = '{"payment_id": "p1", "amount": 10, "note": "hi"}'
+        cut_emoji = '{"payment_id": "p2", "amount": 20, "note": "thanks \\ud83d"}'
+        self.assertEqual(deduplicate([good, cut_emoji]), [good, cut_emoji])
+
+    def test_cut_off_emoji_copies_still_collapse(self):
+        first = '{"id": 1, "note": "\\ud83d"}'
+        retried = '{"note": "\\ud83d", "id": 1}'
+        self.assertEqual(fingerprint(first), fingerprint(retried))
+
     def test_different_amount_is_a_different_event(self):
         self.assertNotEqual(fingerprint('{"id": 1, "amount": 250}'),
                             fingerprint('{"id": 1, "amount": 250.5}'))
