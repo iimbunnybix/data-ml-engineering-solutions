@@ -141,6 +141,7 @@ Every problem folder has the same structure:
 | 124 | [One customer profile contained the orders of several strangers, because similar names were linked in a chain](problems/124-one-customer-profile-swallowed-strangers-because-fuzzy-name-matches-were-chained) |
 | 125 | [Top movers report was all new products and one-unit sellers because growth was ranked by percent change](problems/125-top-movers-report-was-all-new-products-and-one-unit-sellers-because-growth-was-ranked-by-percent-change) |
 | 126 | [New pet products were recommended as garden furniture because unknown categories used index -1](problems/126-new-pet-products-were-recommended-as-garden-furniture-because-unknown-categories-used-index-minus-one) |
+| 127 | [Every Namibian customer disappeared from the Africa revenue report because "NA" was read as missing](problems/127-every-namibian-customer-disappeared-from-the-africa-revenue-report-because-na-was-read-as-missing) |
 <!-- INDEX:END -->
 
 ## Run the tests
