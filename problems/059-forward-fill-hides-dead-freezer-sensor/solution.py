@@ -96,6 +96,18 @@ def naive_alerts(values: list[float | None], start: int) -> list[Alert]:
     return alerts
 
 
+def is_waiting_for_first_reading(point: GridPoint, window_start: int) -> bool:
+    """True for a point before the sensor's first reading, early in the window.
+
+    A sensor whose timestamps are off the grid (e.g. :02, :07, ...) has no
+    reading yet at the window's first grid point. That is "not heard from yet",
+    not "went quiet", so we wait up to MAX_STALENESS_MINUTES before calling it
+    stale. A sensor that never reports at all still alerts after that.
+    """
+    no_reading_yet = point.age_minutes is None
+    return no_reading_yet and point.minute - window_start <= MAX_STALENESS_MINUTES
+
+
 def alerts_for(points: list[GridPoint]) -> list[Alert]:
     """Alert on warm freezers and, separately, on sensors we cannot trust.
 
@@ -104,7 +116,10 @@ def alerts_for(points: list[GridPoint]) -> list[Alert]:
     """
     alerts = []
     was_stale = False
+    window_start = points[0].minute if points else 0
     for point in points:
+        if is_waiting_for_first_reading(point, window_start):
+            continue
         if point.celsius is None:
             if not was_stale:
                 alerts.append(Alert(point.minute, "sensor_stale"))

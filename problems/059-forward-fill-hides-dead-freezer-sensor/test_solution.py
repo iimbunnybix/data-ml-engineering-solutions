@@ -83,6 +83,15 @@ class FixAlertsOnStaleSensors(unittest.TestCase):
         points = resample(readings_until(SHIFT_END), SHIFT_START, SHIFT_END)
         self.assertEqual(alerts_for(points), [])
 
+    def test_healthy_sensor_with_off_grid_timestamps_raises_no_alerts(self):
+        readings = readings_until(SHIFT_END, first_minute=2)
+        points = resample(readings, SHIFT_START, SHIFT_END)
+        self.assertEqual(alerts_for(points), [])
+
+    def test_sensor_that_never_reports_alerts_after_the_staleness_limit(self):
+        points = resample([], SHIFT_START, 60)
+        self.assertEqual(alerts_for(points), [Alert(20, "sensor_stale")])
+
 
 if __name__ == "__main__":
     unittest.main()
