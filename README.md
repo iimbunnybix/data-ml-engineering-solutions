@@ -144,6 +144,7 @@ Every problem folder has the same structure:
 | 127 | [Every Namibian customer disappeared from the Africa revenue report because "NA" was read as missing](problems/127-every-namibian-customer-disappeared-from-the-africa-revenue-report-because-na-was-read-as-missing) |
 | 128 | [UK sales from the first twelve days of each month landed in the wrong month because dates were guessed one by one](problems/128-uk-sales-from-the-first-twelve-days-of-each-month-landed-in-the-wrong-month-because-dates-were-guessed-one-by-one) |
 | 129 | [Customers who closed and reopened their account within minutes vanished from the warehouse because deletes were applied after upserts](problems/129-customers-who-closed-and-reopened-their-account-within-minutes-vanished-from-the-warehouse-because-deletes-were-applied-after-upserts) |
+| 130 | [New checkout showed a tiny lift in the A/B test and was almost shelved because visitors were randomized per session, not per user](problems/130-new-checkout-showed-a-tiny-lift-in-the-ab-test-and-was-almost-shelved-because-visitors-were-randomized-per-session-not-per-user) |
 <!-- INDEX:END -->
 
 ## Run the tests
