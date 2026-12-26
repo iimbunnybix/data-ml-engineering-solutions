@@ -147,6 +147,7 @@ Every problem folder has the same structure:
 | 130 | [New checkout showed a tiny lift in the A/B test and was almost shelved because visitors were randomized per session, not per user](problems/130-new-checkout-showed-a-tiny-lift-in-the-ab-test-and-was-almost-shelved-because-visitors-were-randomized-per-session-not-per-user) |
 | 131 | [Monday forecast came in 25 percent low because a day the sales pipeline was down was loaded as zero sales](problems/131-monday-forecast-came-in-25-percent-low-because-a-day-the-sales-pipeline-was-down-was-loaded-as-zero-sales) |
 | 132 | [New customers' first four normal purchases were flagged as fraud because their average-spend feature started at zero](problems/132-new-customers-first-four-normal-purchases-were-flagged-as-fraud-because-their-average-spend-feature-started-at-zero) |
+| 133 | [Daily revenue report showed a 60 percent drop, because it started reading the folder while the export was still writing it](problems/133-daily-revenue-report-showed-a-60-percent-drop-because-it-started-reading-the-folder-while-the-export-was-still-writing-it) |
 <!-- INDEX:END -->
 
 ## Run the tests
