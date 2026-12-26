@@ -148,6 +148,7 @@ Every problem folder has the same structure:
 | 131 | [Monday forecast came in 25 percent low because a day the sales pipeline was down was loaded as zero sales](problems/131-monday-forecast-came-in-25-percent-low-because-a-day-the-sales-pipeline-was-down-was-loaded-as-zero-sales) |
 | 132 | [New customers' first four normal purchases were flagged as fraud because their average-spend feature started at zero](problems/132-new-customers-first-four-normal-purchases-were-flagged-as-fraud-because-their-average-spend-feature-started-at-zero) |
 | 133 | [Daily revenue report showed a 60 percent drop, because it started reading the folder while the export was still writing it](problems/133-daily-revenue-report-showed-a-60-percent-drop-because-it-started-reading-the-folder-while-the-export-was-still-writing-it) |
+| 134 | [In-game revenue was under-reported, because dedup treated two purchases in the same second as one retried event](problems/134-in-game-revenue-was-under-reported-because-dedup-treated-two-purchases-in-the-same-second-as-one-retried-event) |
 <!-- INDEX:END -->
 
 ## Run the tests
