@@ -150,6 +150,7 @@ Every problem folder has the same structure:
 | 133 | [Daily revenue report showed a 60 percent drop, because it started reading the folder while the export was still writing it](problems/133-daily-revenue-report-showed-a-60-percent-drop-because-it-started-reading-the-folder-while-the-export-was-still-writing-it) |
 | 134 | [In-game revenue was under-reported, because dedup treated two purchases in the same second as one retried event](problems/134-in-game-revenue-was-under-reported-because-dedup-treated-two-purchases-in-the-same-second-as-one-retried-event) |
 | 135 | [Bot filter blocked real shoppers, because click-time variance computed from a sum of squares came out negative](problems/135-bot-filter-blocked-real-shoppers-because-click-time-variance-from-sum-of-squares-came-out-negative) |
+| 136 | [Search variant with fewer results won the precision@10 test, because precision was divided by the number of results returned](problems/136-search-variant-with-fewer-results-won-the-precision-at-10-test-because-precision-was-divided-by-results-returned) |
 <!-- INDEX:END -->
 
 ## Run the tests
