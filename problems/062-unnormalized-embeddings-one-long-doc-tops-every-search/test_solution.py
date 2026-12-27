@@ -1,6 +1,6 @@
 import unittest
 
-from solution import CosineIndex, ZeroVectorError, l2_normalize, naive_search, top_result_counts
+from solution import CosineIndex, NonFiniteVectorError, ZeroVectorError, l2_normalize, naive_search, top_result_counts
 
 # Tiny 3-dimensional "embeddings": axes are roughly refunds, delivery, account.
 ARTICLES = {
@@ -66,6 +66,18 @@ class FixRejectsBadVectors(unittest.TestCase):
     def test_zero_query_vector_is_rejected(self):
         with self.assertRaises(ZeroVectorError):
             build_index().search([0.0, 0.0, 0.0], k=1)
+
+    def test_nan_document_vector_is_rejected(self):
+        with self.assertRaises(NonFiniteVectorError):
+            CosineIndex().add("broken-article", [float("nan"), 1.0, 0.0])
+
+    def test_infinite_document_vector_is_rejected(self):
+        with self.assertRaises(NonFiniteVectorError):
+            CosineIndex().add("broken-article", [float("inf"), 1.0, 0.0])
+
+    def test_nan_query_vector_is_rejected(self):
+        with self.assertRaises(NonFiniteVectorError):
+            build_index().search([float("nan"), 0.0, 0.0], k=1)
 
     def test_dimension_mismatch_is_rejected(self):
         with self.assertRaises(ValueError):

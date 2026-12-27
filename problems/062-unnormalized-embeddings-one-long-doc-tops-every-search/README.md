@@ -37,7 +37,9 @@ scores stay between -1 and 1:
 Normalising at write time keeps search a plain dot product, so the fast
 inner-product index can still be used. Zero vectors (an empty article or a
 failed embedding call) raise `ZeroVectorError` instead of dividing by zero
-or quietly scoring 0, and equal scores are ordered by document id so
+or quietly scoring 0. Vectors containing NaN or infinity raise
+`NonFiniteVectorError`, because NaN fails every comparison and would
+otherwise slip past the zero check and sort unpredictably. Equal scores are ordered by document id so
 results are stable.
 
 ## Trade-offs

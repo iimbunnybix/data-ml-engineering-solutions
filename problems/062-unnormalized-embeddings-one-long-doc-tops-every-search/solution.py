@@ -8,8 +8,9 @@ vector, so it came first for almost every query.
 
 The fix L2-normalises every vector when it is indexed and every query when it
 is searched, so the dot product becomes cosine similarity and only the
-direction (the meaning) counts. Zero vectors, which have no direction, are
-rejected instead of silently scoring 0 or dividing by zero.
+direction (the meaning) counts. Zero vectors, which have no direction, and
+vectors containing NaN or infinity are rejected instead of silently scoring
+0, dividing by zero or sorting unpredictably.
 """
 from __future__ import annotations
 
@@ -24,6 +25,10 @@ MIN_VECTOR_NORM = 1e-12
 
 class ZeroVectorError(ValueError):
     """A vector with (almost) zero length cannot be normalised."""
+
+
+class NonFiniteVectorError(ValueError):
+    """A vector containing NaN or infinity (a broken embedding) cannot be ranked."""
 
 
 @dataclass(frozen=True)
@@ -44,6 +49,11 @@ def dot(left: Vector, right: Vector) -> float:
 
 def l2_normalize(vector: Vector) -> Vector:
     """Scale a vector to length 1 so only its direction is left."""
+    # NaN compares False with everything, so it would slip past the zero-length
+    # check below and then sort unpredictably; reject it (and inf) explicitly.
+    for value in vector:
+        if not math.isfinite(value):
+            raise NonFiniteVectorError("vector contains NaN or infinity (failed embedding?)")
     norm = math.sqrt(dot(vector, vector))
     if norm < MIN_VECTOR_NORM:
         raise ZeroVectorError("cannot normalise a zero vector (empty or failed embedding?)")
