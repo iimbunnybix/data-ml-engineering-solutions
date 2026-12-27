@@ -149,6 +149,7 @@ Every problem folder has the same structure:
 | 132 | [New customers' first four normal purchases were flagged as fraud because their average-spend feature started at zero](problems/132-new-customers-first-four-normal-purchases-were-flagged-as-fraud-because-their-average-spend-feature-started-at-zero) |
 | 133 | [Daily revenue report showed a 60 percent drop, because it started reading the folder while the export was still writing it](problems/133-daily-revenue-report-showed-a-60-percent-drop-because-it-started-reading-the-folder-while-the-export-was-still-writing-it) |
 | 134 | [In-game revenue was under-reported, because dedup treated two purchases in the same second as one retried event](problems/134-in-game-revenue-was-under-reported-because-dedup-treated-two-purchases-in-the-same-second-as-one-retried-event) |
+| 135 | [Bot filter blocked real shoppers, because click-time variance computed from a sum of squares came out negative](problems/135-bot-filter-blocked-real-shoppers-because-click-time-variance-from-sum-of-squares-came-out-negative) |
 <!-- INDEX:END -->
 
 ## Run the tests
