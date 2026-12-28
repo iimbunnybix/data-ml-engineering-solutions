@@ -152,6 +152,7 @@ Every problem folder has the same structure:
 | 135 | [Bot filter blocked real shoppers, because click-time variance computed from a sum of squares came out negative](problems/135-bot-filter-blocked-real-shoppers-because-click-time-variance-from-sum-of-squares-came-out-negative) |
 | 136 | [Search variant with fewer results won the precision@10 test, because precision was divided by the number of results returned](problems/136-search-variant-with-fewer-results-won-the-precision-at-10-test-because-precision-was-divided-by-results-returned) |
 | 137 | [Evaluation scored the model on users it was trained on, because train/test buckets came from Python's hash(), which changes every process](problems/137-evaluation-scored-the-model-on-users-it-was-trained-on-because-train-test-buckets-came-from-python-hash-which-changes-every-process) |
+| 138 | [Revenue features dropped overnight, because the loader read CSV columns by position and the partner inserted a discount column](problems/138-revenue-features-dropped-overnight-because-the-loader-read-csv-columns-by-position-and-the-partner-inserted-a-discount-column) |
 <!-- INDEX:END -->
 
 ## Run the tests
