@@ -102,6 +102,16 @@ class FixUnknownBucket(unittest.TestCase):
         self.assertGreater(bnpl, apple_pay)
 
 
+    def test_unseen_value_gets_overall_rate_when_training_had_no_rare_values(self):
+        rows = [{"pm": "card"}] * 50 + [{"pm": "upi"}] * 50
+        labels = [i % 10 == 0 for i in range(50)] + [i % 20 == 0 for i in range(50)]
+        encoder = CategoryEncoder.fit(rows, ["pm"])
+        model = FraudRateModel.fit(encoder.encode(rows), labels)
+        scores, _, _ = score_batch(encoder, model, [{"pm": "bnpl"}])
+        self.assertAlmostEqual(scores[0], sum(labels) / len(labels))
+        self.assertGreater(scores[0], min(model.rates["pm"][1], model.rates["pm"][2]))
+
+
 class FixUnknownMonitoring(unittest.TestCase):
     def test_unknowns_are_counted_per_column(self):
         encoder, model = fitted()

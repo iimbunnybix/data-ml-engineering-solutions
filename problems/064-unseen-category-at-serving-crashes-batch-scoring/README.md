@@ -42,7 +42,9 @@ time; here the order is stable and the failure is a value with no slot.
    trained on rows in the unknown bucket and learns a weight for "rare or
    new" instead of an arbitrary one. In the tests that bucket's fraud rate is
    60% (3 of 5 rows), so BNPL payments are scored as unfamiliar rather than as
-   Apple Pay (1%).
+   Apple Pay (1%). If training had no rare values, nothing trains the
+   unknown bucket, so it falls back to the overall training fraud rate
+   instead of 0 (which would make new values the "safest" ones).
 3. **Unknowns never fail the job; they are counted and alerted on.**
    `encode` fills an `UnknownReport` with unknown counts per column and the
    most common unseen values, and works across chunks of one job.

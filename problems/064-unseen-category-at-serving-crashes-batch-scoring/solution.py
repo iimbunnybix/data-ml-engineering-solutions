@@ -127,10 +127,15 @@ class FraudRateModel:
                 frauds.setdefault(column, Counter())[index] += int(is_fraud)
         rates = {column: {index: frauds[column][index] / count for index, count in counts.items()}
                  for column, counts in totals.items()}
+        # With no rare training values, nothing trained the unknown bucket. Give it the
+        # column's overall fraud rate so a brand-new value is never scored as the safest.
+        overall_rate = sum(labels) / len(labels) if labels else 0.0
+        for column_rates in rates.values():
+            column_rates.setdefault(UNKNOWN_INDEX, overall_rate)
         return cls(rates)
 
     def score(self, encoded_row: dict[str, int]) -> float:
-        """Average fraud rate of the row's categories (an index never trained scores 0)."""
+        """Average fraud rate of the row's categories (the unknown bucket always has a rate)."""
         column_rates = [self.rates[column].get(index, 0.0) for column, index in encoded_row.items()]
         return sum(column_rates) / len(column_rates)
 
