@@ -154,6 +154,7 @@ Every problem folder has the same structure:
 | 137 | [Evaluation scored the model on users it was trained on, because train/test buckets came from Python's hash(), which changes every process](problems/137-evaluation-scored-the-model-on-users-it-was-trained-on-because-train-test-buckets-came-from-python-hash-which-changes-every-process) |
 | 138 | [Revenue features dropped overnight, because the loader read CSV columns by position and the partner inserted a discount column](problems/138-revenue-features-dropped-overnight-because-the-loader-read-csv-columns-by-position-and-the-partner-inserted-a-discount-column) |
 | 139 | [New search ranker "won" offline evaluation with a perfect NDCG of 1.0 while finding fewer relevant products](problems/139-new-search-ranker-won-offline-eval-while-finding-fewer-relevant-documents-because-ndcg-ignored-unretrieved-relevant-items) |
+| 140 | [Churn model scored 81% in cross-validation on features that were pure noise, then predicted no better than a coin flip in production](problems/140-churn-model-scored-well-in-cross-validation-on-pure-noise-because-features-were-selected-on-the-full-dataset-first) |
 <!-- INDEX:END -->
 
 ## Run the tests
