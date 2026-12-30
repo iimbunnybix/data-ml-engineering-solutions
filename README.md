@@ -155,6 +155,7 @@ Every problem folder has the same structure:
 | 138 | [Revenue features dropped overnight, because the loader read CSV columns by position and the partner inserted a discount column](problems/138-revenue-features-dropped-overnight-because-the-loader-read-csv-columns-by-position-and-the-partner-inserted-a-discount-column) |
 | 139 | [New search ranker "won" offline evaluation with a perfect NDCG of 1.0 while finding fewer relevant products](problems/139-new-search-ranker-won-offline-eval-while-finding-fewer-relevant-documents-because-ndcg-ignored-unretrieved-relevant-items) |
 | 140 | [Churn model scored 81% in cross-validation on features that were pure noise, then predicted no better than a coin flip in production](problems/140-churn-model-scored-well-in-cross-validation-on-pure-noise-because-features-were-selected-on-the-full-dataset-first) |
+| 141 | [Revenue by category showed everything as "Unknown" the morning after the product dimension was rebuilt, because surrogate keys were random UUIDs](problems/141-revenue-by-category-fell-to-unknown-after-the-product-dimension-was-rebuilt-because-surrogate-keys-were-random-uuids) |
 <!-- INDEX:END -->
 
 ## Run the tests
