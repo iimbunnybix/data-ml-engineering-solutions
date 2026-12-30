@@ -156,6 +156,7 @@ Every problem folder has the same structure:
 | 139 | [New search ranker "won" offline evaluation with a perfect NDCG of 1.0 while finding fewer relevant products](problems/139-new-search-ranker-won-offline-eval-while-finding-fewer-relevant-documents-because-ndcg-ignored-unretrieved-relevant-items) |
 | 140 | [Churn model scored 81% in cross-validation on features that were pure noise, then predicted no better than a coin flip in production](problems/140-churn-model-scored-well-in-cross-validation-on-pure-noise-because-features-were-selected-on-the-full-dataset-first) |
 | 141 | [Revenue by category showed everything as "Unknown" the morning after the product dimension was rebuilt, because surrogate keys were random UUIDs](problems/141-revenue-by-category-fell-to-unknown-after-the-product-dimension-was-rebuilt-because-surrogate-keys-were-random-uuids) |
+| 142 | [The revenue-drop alert paged finance every March 1st and stayed silent through a real 10% fall, because it compared raw monthly totals](problems/142-revenue-drop-alert-fired-every-february-and-missed-a-real-10-percent-drop-because-it-compared-raw-monthly-totals) |
 <!-- INDEX:END -->
 
 ## Run the tests
