@@ -158,6 +158,7 @@ Every problem folder has the same structure:
 | 141 | [Revenue by category showed everything as "Unknown" the morning after the product dimension was rebuilt, because surrogate keys were random UUIDs](problems/141-revenue-by-category-fell-to-unknown-after-the-product-dimension-was-rebuilt-because-surrogate-keys-were-random-uuids) |
 | 142 | [The revenue-drop alert paged finance every March 1st and stayed silent through a real 10% fall, because it compared raw monthly totals](problems/142-revenue-drop-alert-fired-every-february-and-missed-a-real-10-percent-drop-because-it-compared-raw-monthly-totals) |
 | 143 | [Win-back emails skipped customers who had stopped buying months ago, because the "recent spend" feature decayed per order, not per day](problems/143-win-back-emails-skipped-customers-who-had-stopped-buying-months-ago-because-the-recent-spend-feature-decayed-per-order-not-per-day) |
+| 144 | [The retargeting campaign was credited with sales made before anyone clicked its ads, because attribution joined the nearest click in either direction](problems/144-ad-campaigns-were-credited-with-purchases-made-before-the-click-because-attribution-joined-the-nearest-click-in-either-direction) |
 <!-- INDEX:END -->
 
 ## Run the tests
