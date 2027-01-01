@@ -65,10 +65,12 @@ def encode_column(raw_values: list[str], codes: dict[str, int]) -> list[int]:
 # --- what the downstream code does with the codes ------------------------------
 def flag_large_orders(sizes: list[str], codes: dict[str, int], threshold_size: str) -> list[bool]:
     """Business rule: send orders of ``threshold_size`` or larger to a fit check."""
-    threshold_code = codes[threshold_size]
+    # Go through encode/encode_column so a new or misspelt size fails with
+    # UnknownCategory (a clear pipeline error), never a bare KeyError.
+    threshold_code = encode(threshold_size, codes)
     flags = []
-    for size in sizes:
-        flags.append(codes[normalise_size(size)] >= threshold_code)
+    for size_code in encode_column(sizes, codes):
+        flags.append(size_code >= threshold_code)
     return flags
 
 
@@ -78,5 +80,5 @@ def size_return_correlation(sizes: list[str], returned: list[int], codes: dict[s
     A linear model can only use the size if this relationship is monotonic
     in the code, so a scrambled order shows up as a weak correlation.
     """
-    size_codes = [codes[normalise_size(size)] for size in sizes]
+    size_codes = encode_column(sizes, codes)
     return correlation(size_codes, returned)

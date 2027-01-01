@@ -66,6 +66,18 @@ class FixExplicitOrder(unittest.TestCase):
         self.assertIn("3XL", str(caught.exception))
         self.assertIn("one size", str(caught.exception))
 
+    def test_large_size_rule_rejects_unknown_size_with_clear_error(self):
+        with self.assertRaises(UnknownCategory) as caught:
+            flag_large_orders(["S", "3XL"], self.codes, "L")
+        self.assertIn("3XL", str(caught.exception))
+
+    def test_large_size_rule_accepts_lower_case_threshold(self):
+        self.assertEqual(flag_large_orders(["S", "XL"], self.codes, "l"), [False, True])
+
+    def test_correlation_rejects_unknown_size_with_clear_error(self):
+        with self.assertRaises(UnknownCategory):
+            size_return_correlation(["S", "3XL"], [0, 1], self.codes)
+
     def test_duplicate_in_the_declared_order_is_a_config_error(self):
         with self.assertRaises(ValueError):
             fit_ordinal_encoding(["S", "M", "M", "L"])
