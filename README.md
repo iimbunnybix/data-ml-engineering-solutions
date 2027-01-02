@@ -161,6 +161,7 @@ Every problem folder has the same structure:
 | 144 | [The retargeting campaign was credited with sales made before anyone clicked its ads, because attribution joined the nearest click in either direction](problems/144-ad-campaigns-were-credited-with-purchases-made-before-the-click-because-attribution-joined-the-nearest-click-in-either-direction) |
 | 145 | [Ticket router scored 94% F1 while sending nine in ten billing tickets to the wrong queue, because F1 was micro-averaged](problems/145-ticket-router-scored-94-percent-f1-while-sending-nine-in-ten-billing-tickets-to-the-wrong-queue-because-f1-was-micro-averaged) |
 | 146 | [Revenue from orders with no sales channel vanished from the channel report, because the group-by silently dropped missing keys](problems/146-revenue-from-orders-with-no-sales-channel-vanished-from-the-channel-report-because-the-group-by-silently-dropped-missing-keys) |
+| 147 | [Daily refund rate showed 140% a week after Black Friday and under 1% on Black Friday itself, because refunds were divided by orders placed on the refund day](problems/147-daily-refund-rate-showed-140-percent-after-black-friday-because-refunds-were-divided-by-orders-placed-on-the-refund-day) |
 <!-- INDEX:END -->
 
 ## Run the tests
